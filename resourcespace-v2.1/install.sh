@@ -17,11 +17,14 @@ else
     warning "we didn't found file 'os-release' in '/etc/' or  '/usr/lib/'"
     exit 1
 fi
-if [ "$NAME" != "Ubuntu" ] || [ "$ID" != "ubuntu" ]; then
-        warning "this script currently supports only ubuntu"
-        warning "your server is '$NAME'"
+source "${scriptdir}"/lib/packagesfunctions.sh
+case "$ID" in
+    ubuntu) requiredpackages+=(mysql-server) ;;
+    debian) requiredpackages+=(default-mysql-server) ;;
+    *) echo "your system is 'ID', we currenly only support debian and ubuntu"
         exit 1
-fi
+        ;;
+esac
 source "${scriptdir}"/lib/commonfunctions.sh
 if [[ "$#" -eq 0 ]]; then
     usage
@@ -106,7 +109,6 @@ if command -v mysql >/dev/null 2>&1; then
     info "we have found mysql installed already"
     mysqlauthsocket || mysqlroot || exit 2
 fi
-source "${scriptdir}"/lib/packagesfunctions.sh
 source "${scriptdir}"/lib/apachefunctions.sh
 source "${scriptdir}"/lib/downloadfunctions.sh
 source "${scriptdir}"/lib/phpfunctions.sh

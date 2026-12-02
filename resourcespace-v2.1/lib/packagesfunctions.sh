@@ -10,7 +10,6 @@ testnetwork() {
 requiredpackages=(
     imagemagick
     apache2
-    mysql-server
     subversion
     inkscape
     ghostscript
