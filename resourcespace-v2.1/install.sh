@@ -21,7 +21,7 @@ source "${scriptdir}"/lib/packagesfunctions.sh
 case "$ID" in
     ubuntu) requiredpackages+=(mysql-server) ;;
     debian) requiredpackages+=(default-mysql-server) ;;
-    *) echo "your system is 'ID', we currenly only support debian and ubuntu"
+    *) echo "your system is '$ID', we currenly only support debian and ubuntu"
         exit 1
         ;;
 esac
